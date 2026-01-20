@@ -1,0 +1,36 @@
+# Node modules
+node_modules/
+npm-debug.log*
+
+# WhatsApp session data (IMPORTANT - contains your login)
+.wwebjs_auth/
+.wwebjs_cache/
+
+# Sensitive files
+*.json
+addition_results.json
+retry_results.json
+
+# Excel files with personal data
+*.xlsx
+*.xls
+*.csv
+
+# Environment variables
+.env
+.env.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Output files
+outputs/
+
+# Temporary files
+*.tmp
+*.temp
+EOF
