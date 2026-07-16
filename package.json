@@ -1,0 +1,27 @@
+{
+  "name": "whatsapp-group-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Add and verify members of a WhatsApp group (Melody of the Heart) via whatsapp-web.js",
+  "scripts": {
+    "postinstall": "patch-package",
+    "ui": "node web/server.js",
+    "add": "node add_to_whatsapp_group_FIXED.js",
+    "invite": "node send_invite_link.js",
+    "add-remaining": "node add_remaining_to_group.js",
+    "check": "node check_group_membership.js",
+    "retry": "node retry_lid_missing.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0",
+    "whatsapp-web.js": "^1.34.7"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "patch-package": "^8.0.1"
+  }
+}

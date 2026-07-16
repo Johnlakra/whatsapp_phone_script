@@ -6,15 +6,21 @@ npm-debug.log*
 .wwebjs_auth/
 .wwebjs_cache/
 
-# Sensitive files
-*.json
+# Generated result/report files (keep package.json + package-lock.json tracked)
 addition_results.json
 retry_results.json
+membership_check_report.json
+discipleship_add_results.json
+invite_send_results.json
 
 # Excel files with personal data
 *.xlsx
 *.xls
 *.csv
+
+# Editable phone-number list written by the web UI (personal data).
+# config/settings.json stays tracked: it holds no personal data.
+config/numbers.json
 
 # Environment variables
 .env
@@ -33,4 +39,3 @@ outputs/
 # Temporary files
 *.tmp
 *.temp
-EOF

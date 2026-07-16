@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WhatsApp Group Tools</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header class="topbar">
+        <h1>WhatsApp Group Tools</h1>
+        <div class="conn">
+            <span id="status-dot" class="dot" data-status="disconnected"></span>
+            <span id="status-text">Checking…</span>
+            <button id="btn-connect" class="btn btn-sm">Connect</button>
+            <button id="btn-logout" class="btn btn-sm btn-danger" hidden>Log out</button>
+        </div>
+    </header>
+
+    <main class="layout">
+        <section class="panel" id="panel-connection">
+            <h2>Connection</h2>
+            <div id="qr-wrap" hidden>
+                <p class="hint">Scan with WhatsApp → Settings → Linked devices.</p>
+                <img id="qr-img" alt="WhatsApp login QR code" width="280" height="280" />
+            </div>
+            <p id="conn-detail" class="hint"></p>
+        </section>
+
+        <section class="panel" id="panel-actions">
+            <h2>Actions</h2>
+            <div class="actions">
+                <button id="btn-check" class="btn">Check membership</button>
+                <button id="btn-add" class="btn">Add all to group</button>
+                <button id="btn-invite" class="btn">
+                    Send invite links<span id="pending-badge" class="badge" hidden></span>
+                </button>
+            </div>
+            <p class="hint">
+                Adds are rate-limited by WhatsApp. Anyone who blocks group-adds
+                gets an invite card automatically; the rest can be DMed the link.
+            </p>
+        </section>
+
+        <section class="panel" id="panel-numbers">
+            <h2>Numbers <span id="numbers-count" class="count"></span></h2>
+            <textarea
+                id="numbers-input"
+                rows="12"
+                spellcheck="false"
+                aria-label="Phone numbers, one per line"
+                placeholder="One number per line, e.g.&#10;9953429551&#10;919321598843"
+            ></textarea>
+            <div id="numbers-feedback" class="feedback" aria-live="polite"></div>
+            <div class="row">
+                <button id="btn-save-numbers" class="btn">Save numbers</button>
+                <button id="btn-reload-numbers" class="btn btn-ghost">Reload</button>
+            </div>
+        </section>
+
+        <section class="panel" id="panel-settings">
+            <h2>Settings</h2>
+            <label for="set-group">Group ID</label>
+            <input id="set-group" type="text" spellcheck="false" />
+
+            <label for="set-link">Invite link</label>
+            <input id="set-link" type="text" spellcheck="false" />
+
+            <label for="set-message">Invite message</label>
+            <textarea id="set-message" rows="4"></textarea>
+
+            <div class="row">
+                <div class="field">
+                    <label for="set-add-delay">Delay between adds (ms)</label>
+                    <input id="set-add-delay" type="number" min="0" step="500" />
+                </div>
+                <div class="field">
+                    <label for="set-msg-delay">Delay between DMs (ms)</label>
+                    <input id="set-msg-delay" type="number" min="0" step="500" />
+                </div>
+            </div>
+
+            <div id="settings-feedback" class="feedback" aria-live="polite"></div>
+            <button id="btn-save-settings" class="btn">Save settings</button>
+        </section>
+
+        <section class="panel panel-wide" id="panel-log">
+            <h2>
+                Activity
+                <button id="btn-clear-log" class="btn btn-ghost btn-sm">Clear</button>
+            </h2>
+            <div id="log" class="log" role="log" aria-live="polite"></div>
+        </section>
+
+        <section class="panel panel-wide" id="panel-reports">
+            <h2>
+                Reports
+                <button id="btn-refresh-reports" class="btn btn-ghost btn-sm">Refresh</button>
+            </h2>
+            <div id="reports"></div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+
+919284090955
+918551965846
+918448719285
+91882686582
+917303429870
+917347568618
+916284471705
