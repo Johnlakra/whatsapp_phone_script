@@ -7,6 +7,8 @@ const waClient = require('./lib/waClient');
 const actions = require('./lib/actions');
 const store = require('./lib/store');
 const reports = require('./lib/reports');
+const contacts = require('./lib/contacts');
+const sendLog = require('./lib/broadcastLog');
 const { parseList } = require('./lib/numbers');
 const { subscribe, getHistory, log } = require('./lib/eventBus');
 
@@ -21,7 +23,8 @@ const HOST = '127.0.0.1';
 const SSE_KEEPALIVE_MS = 25000;
 
 const app = express();
-app.use(express.json({ limit: '1mb' }));
+// Large enough for a base64-encoded spreadsheet or photo upload.
+app.use(express.json({ limit: '25mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 /** Wrap an async route so rejections become JSON errors instead of hanging. */
@@ -40,6 +43,7 @@ app.get(
             ok: true,
             ...waClient.getState(),
             busy: actions.isBusy(),
+            running: actions.getRunning(),
             settings: store.getSettings(),
             numberCount: store.getNumbers().length,
             pendingInvites: actions.getPendingInviteNumbers().length,
@@ -59,6 +63,16 @@ app.post(
     route(async (req, res) => {
         await waClient.shutdown();
         res.json({ ok: true });
+    }),
+);
+
+app.post(
+    '/api/stop-browser',
+    route(async (req, res) => {
+        if (actions.isBusy()) {
+            throw new Error('An action is running — wait for it to finish first.');
+        }
+        res.json({ ok: true, ...(await waClient.forceStop()) });
     }),
 );
 
@@ -141,6 +155,148 @@ app.post(
     }),
 );
 
+// --- Personalised broadcast -------------------------------------------
+
+/** Accept either bare base64 or a FileReader data URL. */
+const stripDataUrl = (value) => String(value ?? '').replace(/^data:[^,]*,/, '');
+
+app.get(
+    '/api/contacts',
+    route(async (req, res) => {
+        res.json({ ok: true, contacts: contacts.getContacts() });
+    }),
+);
+
+app.post(
+    '/api/contacts/upload',
+    route(async (req, res) => {
+        const { fileName, base64 } = req.body ?? {};
+        const buffer = Buffer.from(stripDataUrl(base64), 'base64');
+        if (!buffer.length) throw new Error('Uploaded file is empty.');
+
+        const parsed = contacts.parseWorkbook(buffer);
+        const saved = contacts.saveContacts({
+            fileName: String(fileName || 'upload'),
+            uploadedAt: new Date().toISOString(),
+            ...parsed,
+        });
+        const total = saved.sheets.reduce((n, s) => n + s.contacts.length, 0);
+        log(`Loaded ${total} contacts from ${saved.fileName} (${saved.sheets.length} sheets).`);
+        res.json({ ok: true, contacts: saved });
+    }),
+);
+
+app.get(
+    '/api/broadcast/image',
+    route(async (req, res) => {
+        const image = store.getBroadcastImage();
+        if (!image) {
+            res.status(404).json({ ok: false, error: 'No image uploaded.' });
+            return;
+        }
+        res.set('Cache-Control', 'no-store');
+        res.type(image.mimetype).sendFile(image.path);
+    }),
+);
+
+app.get(
+    '/api/broadcast/image/info',
+    route(async (req, res) => {
+        const image = store.getBroadcastImage();
+        res.json({
+            ok: true,
+            image: image && { fileName: image.fileName, updatedAt: image.updatedAt },
+        });
+    }),
+);
+
+app.post(
+    '/api/broadcast/image',
+    route(async (req, res) => {
+        const { fileName, mimetype, base64 } = req.body ?? {};
+        const image = store.saveBroadcastImage({
+            fileName,
+            mimetype,
+            base64: stripDataUrl(base64),
+        });
+        log(`Broadcast photo set: ${image.fileName}`);
+        res.json({ ok: true, image: { fileName: image.fileName, updatedAt: image.updatedAt } });
+    }),
+);
+
+app.delete(
+    '/api/broadcast/image',
+    route(async (req, res) => {
+        store.clearBroadcastImage();
+        res.json({ ok: true });
+    }),
+);
+
+app.post(
+    '/api/actions/broadcast',
+    route(async (req, res) => {
+        if (actions.isBusy()) {
+            throw new Error('Another action is already running.');
+        }
+        const { sheets, message, noAmountMessage, dryRun } = req.body ?? {};
+        if (!Array.isArray(sheets) || !sheets.length) {
+            throw new Error('Pick at least one sheet.');
+        }
+        if (typeof message !== 'string' || !message.trim()) {
+            throw new Error('Message is empty.');
+        }
+        store.saveSettings({
+            broadcastMessage: message,
+            broadcastMessageNoAmount: String(noAmountMessage ?? ''),
+        });
+        actions
+            .sendBroadcast({
+                sheets,
+                message,
+                noAmountMessage: String(noAmountMessage ?? ''),
+                dryRun: Boolean(dryRun),
+            })
+            .catch((error) => log(`Broadcast failed: ${error.message}`, 'error'));
+        res.json({ ok: true, started: 'broadcast' });
+    }),
+);
+
+app.post(
+    '/api/actions/stop',
+    route(async (req, res) => {
+        const stopping = actions.requestStop();
+        if (stopping) log('Stopping after the current message…', 'warn');
+        res.json({ ok: true, stopping });
+    }),
+);
+
+/** Send-log counts for the chosen sheets and messages (for the progress line). */
+app.post(
+    '/api/broadcast/progress',
+    route(async (req, res) => {
+        const { sheets, message, noAmountMessage } = req.body ?? {};
+        res.json({
+            ok: true,
+            ...actions.getBroadcastProgress({
+                sheets: Array.isArray(sheets) ? sheets : [],
+                message: String(message ?? ''),
+                noAmountMessage: String(noAmountMessage ?? ''),
+            }),
+        });
+    }),
+);
+
+/** Forget who was sent to, so the next Send starts a brand-new broadcast. */
+app.delete(
+    '/api/broadcast/log',
+    route(async (req, res) => {
+        if (actions.isBusy()) throw new Error('Stop the running action first.');
+        sendLog.resetLog();
+        log('Send log cleared — the next Send starts a new broadcast from the beginning.', 'warn');
+        res.json({ ok: true });
+    }),
+);
+
 // --- Actions ------------------------------------------------------------
 
 /** Actions run for minutes; reply immediately and stream progress over SSE. */
@@ -202,6 +358,15 @@ async function gracefulExit(signal) {
     shuttingDown = true;
     process.stdout.write(`\nReceived ${signal} — closing browser cleanly…\n`);
     server.close();
+    // Let a running broadcast finish its current message (already recorded
+    // in the send log) so nothing is left "uncertain" on resume.
+    if (actions.requestStop()) {
+        process.stdout.write('Stopping broadcast after the current message…\n');
+        const deadline = Date.now() + 15000;
+        while (actions.isBusy() && Date.now() < deadline) {
+            await new Promise((r) => setTimeout(r, 200));
+        }
+    }
     try {
         await waClient.shutdown();
     } catch {

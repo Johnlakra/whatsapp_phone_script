@@ -1,0 +1,310 @@
+diff --git a/node_modules/whatsapp-web.js/src/Client.js b/node_modules/whatsapp-web.js/src/Client.js
+index 62de539..0ee31b6 100644
+--- a/node_modules/whatsapp-web.js/src/Client.js
++++ b/node_modules/whatsapp-web.js/src/Client.js
+@@ -138,8 +138,8 @@ class Client extends EventEmitter {
+ 
+             const needAuthHandle = await this.pupPage.waitForFunction(
+                 () => {
+-                    const state =
+-                        window.require?.('WAWebSocketModel')?.Socket?.state;
++                    const state = window.require('WAWebBackendEventBus')
++                        .BackendEventBus.socketState;
+                     if (
+                         !state ||
+                         state === 'OPENING' ||
+@@ -260,8 +260,8 @@ class Client extends EventEmitter {
+ 
+                         // Remove QR listener once authentication succeeds
+                         window
+-                            .require('WAWebSocketModel')
+-                            .Socket.on('change:hasSynced', () => {
++                            .require('WAWebBackendEventBus')
++                            .BackendEventBus.on('open_socket_stream', () => {
+                                 window
+                                     .require('WAWebConnModel')
+                                     .Conn.off('change:ref', onRefChange);
+@@ -388,24 +388,9 @@ class Client extends EventEmitter {
+                 },
+             );
+             await this.pupPage.evaluate(() => {
+-                const Socket = window.require('WAWebSocketModel').Socket;
+                 const Cmd = window.require('WAWebCmd').Cmd;
+ 
+-                const listeners = [
+-                    [
+-                        Socket,
+-                        'change:state',
+-                        (_AppState, state) => {
+-                            window.onAuthAppStateChangedEvent(state);
+-                        },
+-                    ],
+-                    [
+-                        Socket,
+-                        'change:hasSynced',
+-                        () => {
+-                            window.onAppStateHasSyncedEvent();
+-                        },
+-                    ],
++                let listeners = [
+                     [
+                         Cmd,
+                         'offline_progress_update_from_bridge',
+@@ -432,6 +417,45 @@ class Client extends EventEmitter {
+                         },
+                     ],
+                 ];
++                const loginRoute =
++                    window.location.pathname.startsWith('/login');
++                let Socket = null;
++                if (loginRoute) {
++                    Socket = window.require(
++                        'WAWebBackendEventBus',
++                    ).BackendEventBus;
++                    Socket.hasSynced = Socket.isMainStreamReadyMd;
++                    listeners.push([
++                        Socket,
++                        'set_socket_state',
++                        (state) => {
++                            window.onAuthAppStateChangedEvent(state);
++                        },
++                    ]);
++                    listeners.push([
++                        Socket,
++                        'open_socket_stream',
++                        () => {
++                            window.onAppStateHasSyncedEvent();
++                        },
++                    ]);
++                } else {
++                    Socket = window.require('WAWebSocketModel').Socket;
++                    listeners.push([
++                        Socket,
++                        'change:state',
++                        (_AppState, state) => {
++                            window.onAuthAppStateChangedEvent(state);
++                        },
++                    ]);
++                    listeners.push([
++                        Socket,
++                        'change:hasSynced',
++                        () => {
++                            window.onAppStateHasSyncedEvent();
++                        },
++                    ]);
++                }
+ 
+                 // Clean up old listeners to prevent accumulation on re-inject
+                 if (window._wwjsListeners) {
+@@ -602,8 +626,8 @@ class Client extends EventEmitter {
+                     clearInterval(window.codeInterval); // remove existing interval
+                 }
+                 window.codeInterval = setInterval(async () => {
+-                    const state =
+-                        window.require('WAWebSocketModel').Socket.state;
++                    const state = window.require('WAWebBackendEventBus')
++                        .BackendEventBus.socketState;
+                     if (state != 'UNPAIRED' && state != 'UNPAIRED_IDLE') {
+                         clearInterval(window.codeInterval);
+                         return;
+@@ -1350,7 +1374,9 @@ class Client extends EventEmitter {
+      */
+     async logout() {
+         await this.pupPage.evaluate(() => {
+-            return window.require('WAWebSocketModel').Socket.logout();
++            return window
++                .require('WAWebBackendEventBus')
++                .BackendEventBus.triggerLogout();
+         });
+         await this.pupBrowser.close();
+ 
+@@ -1754,7 +1780,16 @@ class Client extends EventEmitter {
+      */
+     async getChatById(chatId) {
+         const chat = await this.pupPage.evaluate(async (chatId) => {
+-            return await window.WWebJS.getChat(chatId);
++            try {
++                return await window.WWebJS.getChat(chatId);
++            } catch (e) {
++                // Puppeteer collapses in-page errors to an unhelpful minified
++                // name (e.g. "r") when they cross the CDP boundary. Re-throw
++                // with the real name/message so callers can diagnose.
++                throw new Error(
++                    `getChat(${chatId}) failed: ${e && e.name}: ${e && e.message}`,
++                );
++            }
+         }, chatId);
+         return chat ? ChatFactory.create(this, chat) : undefined;
+     }
+@@ -2036,7 +2071,10 @@ class Client extends EventEmitter {
+      */
+     async getState() {
+         return await this.pupPage.evaluate(() => {
+-            return window.require('WAWebSocketModel').Socket.state ?? null;
++            return (
++                window.require('WAWebBackendEventBus').BackendEventBus
++                    .socketState ?? null
++            );
+         });
+     }
+ 
+@@ -2264,7 +2302,9 @@ class Client extends EventEmitter {
+      */
+     async resetState() {
+         await this.pupPage.evaluate(() => {
+-            window.require('WAWebSocketModel').Socket.reconnect();
++            window
++                .require('WAWebBackendEventBus')
++                .BackendEventBus.triggerReconnectSocket();
+         });
+     }
+ 
+diff --git a/node_modules/whatsapp-web.js/src/util/Injected/Utils.js b/node_modules/whatsapp-web.js/src/util/Injected/Utils.js
+index cc8f47f..4cb240a 100644
+--- a/node_modules/whatsapp-web.js/src/util/Injected/Utils.js
++++ b/node_modules/whatsapp-web.js/src/util/Injected/Utils.js
+@@ -875,18 +875,35 @@ exports.LoadUtils = () => {
+                 chat = null;
+             }
+         } else {
+-            chat =
+-                window.require('WAWebCollections').Chat.get(chatWid) ||
+-                (
+-                    await window
+-                        .require('WAWebFindChatAction')
+-                        .findOrCreateLatestChat(chatWid)
+-                )?.chat;
++            let step = 'Chat.get';
++            try {
++                chat = window.require('WAWebCollections').Chat.get(chatWid);
++                if (!chat) {
++                    step = 'findOrCreateLatestChat';
++                    chat = (
++                        await window
++                            .require('WAWebFindChatAction')
++                            .findOrCreateLatestChat(chatWid)
++                    )?.chat;
++                }
++            } catch (e) {
++                throw new Error(
++                    `[step=${step} wid=${chatWid && chatWid._serialized} ` +
++                        `isGroup=${chatWid && chatWid.isGroup && chatWid.isGroup()}] ` +
++                        `${e && e.name}: ${e && e.message}`,
++                );
++            }
+         }
+ 
+-        return getAsModel && chat
+-            ? await window.WWebJS.getChatModel(chat, { isChannel: isChannel })
+-            : chat;
++        if (!(getAsModel && chat)) return chat;
++
++        try {
++            return await window.WWebJS.getChatModel(chat, {
++                isChannel: isChannel,
++            });
++        } catch (e) {
++            throw new Error(`[step=getChatModel] ${e && e.name}: ${e && e.message}`);
++        }
+     };
+ 
+     window.WWebJS.getChannelMetadata = async (inviteCode) => {
+@@ -971,11 +988,22 @@ exports.LoadUtils = () => {
+             const groupMetadata =
+                 window.require('WAWebCollections').GroupMetadata ||
+                 window.require('WAWebCollections').WAWebGroupMetadataCollection;
+-            await groupMetadata.update(chatWid);
++            try {
++                await groupMetadata.update(chatWid);
++            } catch (e) {
++                // Live metadata refresh can fail (e.g. IndexedDB DataError
++                // on some group configs); fall back to the cached metadata
++                // already present on chat.groupMetadata.
++            }
+             const { toPn } = window.require('WAWebLidMigrationUtils');
+             const serializedMetadata = chat.groupMetadata.serialize();
+             for (const p of serializedMetadata.participants || []) {
+-                p.id = toPn(p.id) ?? p.id;
++                try {
++                    p.id = toPn(p.id) ?? p.id;
++                } catch (e) {
++                    // toPn throws when a participant's @lid identity has no
++                    // synced phone-number mapping yet; keep the raw id.
++                }
+             }
+             model.groupMetadata = serializedMetadata;
+             model.isReadOnly = chat.groupMetadata.announce;
+@@ -998,19 +1026,25 @@ exports.LoadUtils = () => {
+             const _lastReceivedKeyId = chat.lastReceivedKey
+                 ? chat.lastReceivedKey._serialized || chat.lastReceivedKey.$1
+                 : null;
+-            const lastMessage = _lastReceivedKeyId
+-                ? window
+-                      .require('WAWebCollections')
+-                      .Msg.get(_lastReceivedKeyId) ||
+-                  (
+-                      await window
++            // lastMessage is decorative; an IndexedDB DataError here must not
++            // take down the whole chat fetch.
++            try {
++                const lastMessage = _lastReceivedKeyId
++                    ? window
+                           .require('WAWebCollections')
+-                          .Msg.getMessagesById([_lastReceivedKeyId])
+-                  )?.messages?.[0]
+-                : null;
+-            lastMessage &&
+-                (model.lastMessage =
+-                    window.WWebJS.getMessageModel(lastMessage));
++                          .Msg.get(_lastReceivedKeyId) ||
++                      (
++                          await window
++                              .require('WAWebCollections')
++                              .Msg.getMessagesById([_lastReceivedKeyId])
++                      )?.messages?.[0]
++                    : null;
++                lastMessage &&
++                    (model.lastMessage =
++                        window.WWebJS.getMessageModel(lastMessage));
++            } catch (e) {
++                // Leave model.lastMessage as null.
++            }
+         }
+ 
+         delete model.msgs;
+diff --git a/node_modules/whatsapp-web.js/src/util/Puppeteer.js b/node_modules/whatsapp-web.js/src/util/Puppeteer.js
+index 54df700..76ede5c 100644
+--- a/node_modules/whatsapp-web.js/src/util/Puppeteer.js
++++ b/node_modules/whatsapp-web.js/src/util/Puppeteer.js
+@@ -17,7 +17,30 @@ async function exposeFunctionIfAbsent(page, name, fn) {
+     if (exist) {
+         return;
+     }
+-    await page.exposeFunction(name, fn);
++    try {
++        await page.exposeFunction(name, fn);
++        return;
++    } catch (error) {
++        if (!error.message.includes('already exists')) {
++            throw error;
++        }
++    }
++    // Page navigated/reloaded: window[name] was cleared but Puppeteer's
++    // CDP-level binding bookkeeping for `name` on this page was not (or is
++    // out of sync with it), so re-exposing throws "already exists". Try to
++    // clear the stale binding and retry; if Puppeteer's bookkeeping disagrees
++    // either way, don't let that abort client init — the binding is most
++    // likely already functional from a prior injection.
++    try {
++        await page.removeExposedFunction(name);
++    } catch (removeError) {
++        // ignore - nothing to remove per Puppeteer's bookkeeping
++    }
++    try {
++        await page.exposeFunction(name, fn);
++    } catch (retryError) {
++        // ignore - proceed assuming the existing binding still works
++    }
+ }
+ 
+ module.exports = { exposeFunctionIfAbsent };

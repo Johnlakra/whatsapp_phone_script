@@ -333,3 +333,112 @@ details pre {
     font-weight: 400;
     font-size: 12px;
 }
+
+/* --- Personalised broadcast --- */
+
+.bc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 12px;
+}
+
+.bc-grid label:first-child {
+    margin-top: 0;
+}
+
+input[type='file'] {
+    padding: 6px;
+}
+
+.bc-sheets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-top: 8px;
+}
+
+.bc-sheets label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.bc-sheets input {
+    width: auto;
+}
+
+.bc-image-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+#bc-image-preview {
+    max-width: 140px;
+    max-height: 140px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+}
+
+.bc-bubble {
+    background: #005c4b;
+    color: #e9edef;
+    border-radius: 8px;
+    padding: 4px;
+    max-width: 340px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 14px;
+}
+
+.bc-bubble img {
+    display: block;
+    width: 100%;
+    border-radius: 6px;
+}
+
+#bc-bubble-text {
+    padding: 6px 8px;
+}
+
+.bc-progress {
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.bc-table-wrap {
+    max-height: 320px;
+    overflow: auto;
+    border-top: 1px solid var(--border);
+}
+
+.bc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.bc-table th,
+.bc-table td {
+    text-align: left;
+    padding: 5px 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.bc-table th {
+    position: sticky;
+    top: 0;
+    background: var(--panel-2);
+    color: var(--muted);
+}
+
+code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+}

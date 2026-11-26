@@ -4,8 +4,16 @@ const fs = require('fs');
 const path = require('path');
 const { whenReady } = require('./waClient');
 const { log, emit, LOG_LEVELS } = require('./eventBus');
-const { getSettings, getNumbers, ROOT } = require('./store');
+const { MessageMedia } = require('whatsapp-web.js');
+const { getSettings, getNumbers, getBroadcastImage, ROOT } = require('./store');
 const { toChatId, isSamePerson } = require('./numbers');
+const {
+    getContacts,
+    selectRecipients,
+    renderMessage,
+    usesPlanFields,
+} = require('./contacts');
+const sendLog = require('./broadcastLog');
 
 /**
  * The three operations the CLI scripts performed, as log-streaming async
@@ -26,6 +34,11 @@ let running = null; // name of the in-flight action, or null
 
 function isBusy() {
     return running !== null;
+}
+
+/** Name of the in-flight action ("broadcast", "add", …) or null. */
+function getRunning() {
+    return running;
 }
 
 function sleep(ms) {
@@ -317,11 +330,225 @@ async function sendInvites(targets) {
     });
 }
 
+let stopRequested = false;
+let wakeSleeper = null;
+
+/** Ask the running broadcast to stop after the message in flight. */
+function requestStop() {
+    if (running !== 'broadcast') return false;
+    stopRequested = true;
+    wakeSleeper?.();
+    return true;
+}
+
+/** Like sleep(), but returns early when a stop is requested. */
+function stoppableSleep(ms) {
+    return new Promise((resolve) => {
+        const timer = setTimeout(done, ms);
+        function done() {
+            clearTimeout(timer);
+            wakeSleeper = null;
+            resolve();
+        }
+        wakeSleeper = done;
+    });
+}
+
+/** Errors in a row that mean WhatsApp is down or rate-limiting: pause the run. */
+const MAX_CONSECUTIVE_ERRORS = 5;
+
+/** The report reflects every recipient's latest state from the durable log. */
+function writeBroadcastReport(recipients, perSheet, { quiet = false } = {}) {
+    const rows = recipients.map((r) => {
+        const entry = sendLog.getLog().entries[sendLog.keyOf(r)];
+        return {
+            number: r.number,
+            name: r.name,
+            sheet: r.sheet,
+            amount: r.amount,
+            status: sendLog.statusOf(r, perSheet) ?? 'pending',
+            ...(entry?.error ? { error: entry.error } : {}),
+            ...(entry?.at ? { at: entry.at } : {}),
+        };
+    });
+    const contents = `${JSON.stringify(rows, null, 2)}\n`;
+    if (quiet) fs.writeFileSync(path.join(ROOT, 'broadcast_results.json'), contents);
+    else writeReport('broadcast_results.json', contents);
+    return rows;
+}
+
+/** Recipients plus the "one message per sheet entry" flag, as the UI computes them. */
+function broadcastRecipients(sheets, templates) {
+    return {
+        recipients: selectRecipients(getContacts(), sheets ?? [], templates),
+        perSheet: usesPlanFields(...templates),
+    };
+}
+
+/** Progress counts for the dashboard. */
+function getBroadcastProgress({ sheets, message, noAmountMessage = '' }) {
+    const { recipients, perSheet } = broadcastRecipients(sheets, [message, noAmountMessage]);
+    return {
+        ...sendLog.summary(recipients, perSheet),
+        statuses: Object.fromEntries(
+            recipients.map((r) => [sendLog.keyOf(r), sendLog.statusOf(r, perSheet)]),
+        ),
+    };
+}
+
+/**
+ * Send each contact from the uploaded spreadsheet the same photo with a
+ * personalised caption, as a single message.
+ *
+ * Resumable: every send is recorded in config/broadcast-log.json as it
+ * happens, and anyone already sent (or possibly sent) is skipped, so pressing
+ * Send again after a stop or crash continues where it left off.
+ * @param {{sheets: string[], message: string, noAmountMessage?: string, dryRun?: boolean}} options
+ */
+async function sendBroadcast({ sheets, message, noAmountMessage = '', dryRun = false }) {
+    return withLock('broadcast', async () => {
+        stopRequested = false;
+        const settings = getSettings();
+        const template = String(message ?? '');
+        if (!template.trim()) throw new Error('Broadcast message is empty.');
+
+        const noAmountTemplate = String(noAmountMessage ?? '');
+        const { recipients, perSheet } = broadcastRecipients(sheets, [
+            template,
+            noAmountTemplate,
+        ]);
+        if (!recipients.length) {
+            throw new Error('No recipients: upload an Excel file and pick at least one sheet.');
+        }
+
+        const todo = recipients.filter((r) => !sendLog.isDone(sendLog.statusOf(r, perSheet)));
+        const before = sendLog.summary(recipients, perSheet);
+        const emitProgress = () =>
+            emit({ type: 'progress', action: 'broadcast', progress: sendLog.summary(recipients, perSheet) });
+
+        if (todo.length < recipients.length) {
+            log(
+                `Resuming: ${before.sent} already sent, ${before.notOnWhatsapp} not on WhatsApp` +
+                    `${before.uncertain ? `, ${before.uncertain} uncertain (skipped — check them manually)` : ''}` +
+                    ` — ${todo.length} remaining.`,
+                LOG_LEVELS.WARN,
+            );
+        }
+        if (!todo.length) {
+            log('Everyone in this broadcast has already been sent to. Use "Start a new broadcast" to send again.', LOG_LEVELS.SUCCESS);
+            emitProgress();
+            return { done: true };
+        }
+
+        const image = getBroadcastImage();
+        if (!image) {
+            log('No photo attached — sending text only.', LOG_LEVELS.WARN);
+        }
+
+        const withoutAmount = todo.filter((r) => r.amount == null).length;
+        log(
+            `${dryRun ? 'Dry run: would send' : 'Sending'} ${image ? 'photo + ' : ''}message to ${todo.length} people…`,
+        );
+        if (withoutAmount) {
+            log(
+                `${withoutAmount} of them have no amount in the sheet and get the ${noAmountTemplate.trim() ? '"no amount" message' : 'main message without its {amount} lines'}.`,
+            );
+        }
+
+        if (dryRun) {
+            for (const [index, r] of todo.entries()) {
+                log(
+                    `[${index + 1}/${todo.length}] +${r.number} (${r.name}, ${r.plan}, ${r.amount == null ? 'no amount' : `₹${r.amount}`}): ${renderMessage(template, r, noAmountTemplate).replace(/\s+/g, ' ').slice(0, 140)}`,
+                );
+            }
+            log('Dry run finished — nothing was sent.', LOG_LEVELS.SUCCESS);
+            emit({ type: 'result', action: 'broadcast', result: { dryRun: true } });
+            return { dryRun: true, count: todo.length };
+        }
+
+        const client = await whenReady();
+        const media = image ? MessageMedia.fromFilePath(image.path) : null;
+        let consecutiveErrors = 0;
+        let attempted = 0;
+        let pausedReason = null;
+
+        for (const [index, recipient] of todo.entries()) {
+            if (stopRequested) {
+                pausedReason = 'Stopped';
+                break;
+            }
+            const { number, name } = recipient;
+            const label = `[${index + 1}/${todo.length}]`;
+            const caption = renderMessage(template, recipient, noAmountTemplate);
+            attempted += 1;
+            try {
+                const numberId = await client.getNumberId(number);
+                if (!numberId) {
+                    sendLog.mark(recipient, sendLog.STATUS.NOT_ON_WHATSAPP);
+                    log(`${label} Not on WhatsApp: +${number} (${name})`, LOG_LEVELS.ERROR);
+                } else {
+                    // Recorded before sending: if we die mid-send this entry
+                    // stays "sending" and is skipped on resume, never resent.
+                    sendLog.mark(recipient, sendLog.STATUS.SENDING);
+                    if (media) {
+                        await client.sendMessage(numberId._serialized, media, { caption });
+                    } else {
+                        await client.sendMessage(numberId._serialized, caption);
+                    }
+                    sendLog.mark(recipient, sendLog.STATUS.SENT);
+                    log(`${label} Sent: +${number} (${name})`, LOG_LEVELS.SUCCESS);
+                }
+                consecutiveErrors = 0;
+            } catch (error) {
+                sendLog.mark(recipient, sendLog.STATUS.ERROR, { error: error.message });
+                log(`${label} Error on +${number} (${name}): ${error.message}`, LOG_LEVELS.ERROR);
+                consecutiveErrors += 1;
+            }
+            emitProgress();
+
+            if (consecutiveErrors >= MAX_CONSECUTIVE_ERRORS) {
+                pausedReason = `Paused after ${MAX_CONSECUTIVE_ERRORS} errors in a row — check the WhatsApp connection`;
+                break;
+            }
+            if (attempted % 25 === 0) writeBroadcastReport(recipients, perSheet, { quiet: true });
+
+            if (index < todo.length - 1 && !stopRequested) {
+                await stoppableSleep(settings.delayBetweenMessagesMs);
+            }
+        }
+        stopRequested = false;
+
+        const rows = writeBroadcastReport(recipients, perSheet);
+        const after = sendLog.summary(recipients, perSheet);
+        if (pausedReason) {
+            log(
+                `${pausedReason}. Sent ${after.sent}/${after.total} so far, ${after.remaining} remaining — press Send to resume.`,
+                LOG_LEVELS.WARN,
+            );
+        } else {
+            log(
+                `Broadcast done: ${after.sent}/${after.total} sent` +
+                    `${after.error ? `, ${after.error} failed (press Send to retry them)` : ''}` +
+                    `${after.notOnWhatsapp ? `, ${after.notOnWhatsapp} not on WhatsApp` : ''}` +
+                    `${after.uncertain ? `, ${after.uncertain} uncertain` : ''}.`,
+                after.sent === after.total ? LOG_LEVELS.SUCCESS : LOG_LEVELS.WARN,
+            );
+        }
+        emitProgress();
+        emit({ type: 'result', action: 'broadcast', result: rows });
+        return { paused: Boolean(pausedReason), ...after };
+    });
+}
+
 module.exports = {
+    sendBroadcast,
+    requestStop,
+    getBroadcastProgress,
     checkMembership,
     addToGroup,
     sendInvites,
     getPendingInviteNumbers,
     isBusy,
+    getRunning,
     ADD_CODE,
 };

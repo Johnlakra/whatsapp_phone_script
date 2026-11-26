@@ -1,5 +1,8 @@
 'use strict';
 
+const fs = require('fs');
+const path = require('path');
+const { execFileSync } = require('child_process');
 const { Client, LocalAuth } = require('whatsapp-web.js');
 const QRCode = require('qrcode');
 const { emit, log, LOG_LEVELS } = require('./eventBus');
@@ -105,12 +108,21 @@ function connect() {
 
     attachHandlers(client);
 
-    client.initialize().catch((error) => {
-        lastError = error.message;
+    const instance = client;
+    instance.initialize().catch(async (error) => {
+        const message = error?.message ?? String(error);
+        if (client === instance) client = null;
+        // initialize() can fail after Chrome launched; close it, or the orphan
+        // keeps the profile locked and every later start is refused.
+        try {
+            await instance.destroy();
+        } catch {
+            // Browser may never have started.
+        }
+        lastError = message;
         setStatus(STATUS.ERROR, { error: lastError });
-        log(`Failed to start: ${error.message}`, LOG_LEVELS.ERROR);
-        client = null;
-        settleReadyWaiters(error);
+        log(`Failed to start: ${message}`, LOG_LEVELS.ERROR);
+        settleReadyWaiters(error instanceof Error ? error : new Error(message));
     });
 
     return getState();
@@ -198,4 +210,85 @@ async function logout() {
     }
 }
 
-module.exports = { connect, whenReady, shutdown, logout, getState, STATUS };
+/** The Chrome profile LocalAuth uses (default dataPath, resolved from cwd). */
+const SESSION_DIR = path.resolve('.wwebjs_auth', 'session');
+
+/** PIDs of Chrome processes launched with our session profile. */
+function findSessionBrowserPids() {
+    let output = '';
+    try {
+        output = execFileSync('ps', ['-axww', '-o', 'pid=,command='], {
+            encoding: 'utf8',
+        });
+    } catch {
+        return [];
+    }
+    return output
+        .split('\n')
+        .filter((line) => line.includes(`--user-data-dir=${SESSION_DIR}`))
+        .map((line) => Number.parseInt(line.trim(), 10))
+        .filter((pid) => Number.isInteger(pid) && pid !== process.pid);
+}
+
+const isAlive = (pid) => {
+    try {
+        process.kill(pid, 0);
+        return true;
+    } catch {
+        return false;
+    }
+};
+
+/**
+ * Stop every browser holding the session profile, including orphans left by
+ * earlier crashes or runs. The saved login is kept.
+ * @returns {Promise<{killed: number}>}
+ */
+async function forceStop() {
+    await shutdown();
+
+    const pids = findSessionBrowserPids();
+    for (const pid of pids) {
+        try {
+            process.kill(pid, 'SIGTERM');
+        } catch {
+            // Already gone.
+        }
+    }
+    // Give Chrome a moment to flush the profile, then force anything left.
+    const deadline = Date.now() + 5000;
+    while (pids.some(isAlive) && Date.now() < deadline) {
+        await new Promise((r) => setTimeout(r, 200));
+    }
+    for (const pid of pids.filter(isAlive)) {
+        try {
+            process.kill(pid, 'SIGKILL');
+        } catch {
+            // Already gone.
+        }
+    }
+
+    // A killed Chrome leaves its lock behind; clear it so the next start works.
+    for (const name of ['SingletonLock', 'SingletonSocket', 'SingletonCookie']) {
+        fs.rmSync(path.join(SESSION_DIR, name), { force: true });
+    }
+
+    log(
+        pids.length
+            ? `Stopped ${pids.length} leftover browser process(es). You can connect again.`
+            : 'No browser was running. You can connect again.',
+        LOG_LEVELS.SUCCESS,
+    );
+    setStatus(STATUS.DISCONNECTED);
+    return { killed: pids.length };
+}
+
+module.exports = {
+    connect,
+    whenReady,
+    shutdown,
+    forceStop,
+    logout,
+    getState,
+    STATUS,
+};

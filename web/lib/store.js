@@ -26,7 +26,21 @@ const DEFAULT_SETTINGS = Object.freeze({
     // enforcement if fired back-to-back.
     delayBetweenAddsMs: 4000,
     delayBetweenMessagesMs: 6000,
+    // Personalised broadcast caption. {name} = first name, {fullname} = full
+    // name, {plan} = monthly/yearly/one-time, {amount} = pledged amount.
+    broadcastMessage: 'Dear {name},\n\nThank you for your support! 🙏',
+    // Sent instead to people with no amount in the sheet. Empty = main message
+    // with its {amount} lines left out.
+    broadcastMessageNoAmount: '',
 });
+
+const IMAGE_META_FILE = path.join(CONFIG_DIR, 'broadcast-image.json');
+const IMAGE_TYPES = Object.freeze({
+    'image/jpeg': 'jpg',
+    'image/png': 'png',
+    'image/webp': 'webp',
+});
+const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
 
 /** Seeded from the list in check_group_membership.js on first run. */
 const SEED_NUMBERS = Object.freeze([
@@ -121,7 +135,52 @@ function saveNumbersFromText(text) {
     return parsed;
 }
 
+/** @returns {{fileName: string, mimetype: string, path: string, updatedAt: string}|null} */
+function getBroadcastImage() {
+    const meta = readJsonFile(IMAGE_META_FILE);
+    if (!meta?.file) return null;
+    const fullPath = path.join(CONFIG_DIR, meta.file);
+    if (!fs.existsSync(fullPath)) return null;
+    return { ...meta, path: fullPath };
+}
+
+/**
+ * Persist the single image attached to every broadcast message.
+ * @param {{fileName: string, mimetype: string, base64: string}} upload
+ */
+function saveBroadcastImage({ fileName, mimetype, base64 }) {
+    const ext = IMAGE_TYPES[mimetype];
+    if (!ext) throw new Error('Image must be a JPEG, PNG or WebP file.');
+    const data = Buffer.from(String(base64 ?? ''), 'base64');
+    if (!data.length) throw new Error('Image is empty.');
+    if (data.length > MAX_IMAGE_BYTES) throw new Error('Image is larger than 15 MB.');
+
+    const previous = getBroadcastImage();
+    if (previous) fs.rmSync(previous.path, { force: true });
+
+    const file = `broadcast-image.${ext}`;
+    fs.mkdirSync(CONFIG_DIR, { recursive: true });
+    fs.writeFileSync(path.join(CONFIG_DIR, file), data);
+    const meta = {
+        fileName: String(fileName || file),
+        mimetype,
+        file,
+        updatedAt: new Date().toISOString(),
+    };
+    writeJsonFile(IMAGE_META_FILE, meta);
+    return { ...meta, path: path.join(CONFIG_DIR, file) };
+}
+
+function clearBroadcastImage() {
+    const current = getBroadcastImage();
+    if (current) fs.rmSync(current.path, { force: true });
+    fs.rmSync(IMAGE_META_FILE, { force: true });
+}
+
 module.exports = {
+    getBroadcastImage,
+    saveBroadcastImage,
+    clearBroadcastImage,
     getSettings,
     saveSettings,
     getNumbers,

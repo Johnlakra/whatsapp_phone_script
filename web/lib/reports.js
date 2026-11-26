@@ -29,6 +29,12 @@ const REPORTS = Object.freeze([
         kind: 'json',
     },
     {
+        id: 'broadcast',
+        file: 'broadcast_results.json',
+        label: 'Personalised broadcast results',
+        kind: 'json',
+    },
+    {
         id: 'missing',
         file: 'missing_members.txt',
         label: 'Missing members list',

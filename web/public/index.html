@@ -13,6 +13,7 @@
             <span id="status-dot" class="dot" data-status="disconnected"></span>
             <span id="status-text">Checking…</span>
             <button id="btn-connect" class="btn btn-sm">Connect</button>
+            <button id="btn-stop-browser" class="btn btn-sm btn-ghost" title="Close the browser (and any leftover ones) without logging out">Stop browser</button>
             <button id="btn-logout" class="btn btn-sm btn-danger" hidden>Log out</button>
         </div>
     </header>
@@ -82,6 +83,80 @@
 
             <div id="settings-feedback" class="feedback" aria-live="polite"></div>
             <button id="btn-save-settings" class="btn">Save settings</button>
+        </section>
+
+        <section class="panel panel-wide" id="panel-broadcast">
+            <h2>Personalised broadcast <span id="bc-count" class="count"></span></h2>
+            <div class="bc-grid">
+                <div>
+                    <label for="bc-excel">1. Excel file (Name + Mobile columns, optional Amount)</label>
+                    <input id="bc-excel" type="file" accept=".xls,.xlsx,.csv" />
+                    <p id="bc-file-info" class="hint"></p>
+                    <div id="bc-sheets" class="bc-sheets"></div>
+
+                    <label for="bc-image">2. Photo (same for everyone)</label>
+                    <input id="bc-image" type="file" accept="image/jpeg,image/png,image/webp" />
+                    <div class="bc-image-row">
+                        <img id="bc-image-preview" alt="Broadcast photo preview" hidden />
+                        <button id="btn-bc-clear-image" class="btn btn-ghost btn-sm" hidden>Remove photo</button>
+                    </div>
+
+                    <label for="bc-message">3. Message (photo caption)</label>
+                    <textarea id="bc-message" rows="6"></textarea>
+                    <p class="hint">
+                        <code>{name}</code> → first name (e.g. Deepti) ·
+                        <code>{fullname}</code> → full name (e.g. Deepti Kujur) ·
+                        <code>{plan}</code> → monthly / yearly / one-time (from the sheet name) ·
+                        <code>{amount}</code> → their amount from the sheet (e.g. 1,500)
+                    </p>
+
+                    <label for="bc-message-noamount">4. Message for people with no amount in the sheet</label>
+                    <textarea id="bc-message-noamount" rows="5" placeholder="Leave empty to send the message above without its {amount} lines."></textarea>
+                    <p class="hint" id="bc-noamount-info"></p>
+                </div>
+                <div>
+                    <label>Preview <span id="bc-preview-who" class="report-meta"></span></label>
+                    <div class="bc-bubble">
+                        <img id="bc-bubble-img" alt="" hidden />
+                        <div id="bc-bubble-text"></div>
+                    </div>
+                    <div id="bc-preview-noamount" hidden>
+                        <label>Preview — no amount <span id="bc-preview-noamount-who" class="report-meta"></span></label>
+                        <div class="bc-bubble">
+                            <div id="bc-bubble-text-noamount"></div>
+                        </div>
+                    </div>
+                    <div id="bc-feedback" class="feedback" aria-live="polite"></div>
+                    <p id="bc-progress" class="bc-progress" aria-live="polite" hidden></p>
+                    <div class="row">
+                        <button id="btn-bc-dry" class="btn btn-ghost">Dry run</button>
+                        <button id="btn-bc-send" class="btn">Send</button>
+                        <button id="btn-bc-stop" class="btn btn-danger" hidden>Stop</button>
+                    </div>
+                    <p class="hint">
+                        Every send is recorded. If it stops (Stop button, Ctrl+C, crash, Mac sleeping),
+                        press Send again to continue — people already sent are skipped.
+                        <button id="btn-bc-reset" class="btn btn-ghost btn-sm" hidden>Start a new broadcast</button>
+                    </p>
+                    <p class="hint">
+                        One message per person: photo + caption. Duplicate numbers across
+                        sheets get one message. Uses “Delay between DMs”.
+                    </p>
+                </div>
+            </div>
+            <details id="bc-recipients">
+                <summary>Recipients <span id="bc-recipients-meta" class="report-meta"></span></summary>
+                <div class="bc-table-wrap">
+                    <table class="bc-table">
+                        <thead><tr><th>#</th><th>Sheet</th><th>Name</th><th>{name}</th><th>{plan}</th><th>{amount}</th><th>Number</th><th>Status</th></tr></thead>
+                        <tbody id="bc-recipients-body"></tbody>
+                    </table>
+                </div>
+            </details>
+            <details id="bc-skipped" hidden>
+                <summary>Skipped rows <span id="bc-skipped-meta" class="report-meta"></span></summary>
+                <pre id="bc-skipped-body"></pre>
+            </details>
         </section>
 
         <section class="panel panel-wide" id="panel-log">

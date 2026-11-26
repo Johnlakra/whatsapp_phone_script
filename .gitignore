@@ -12,6 +12,7 @@ retry_results.json
 membership_check_report.json
 discipleship_add_results.json
 invite_send_results.json
+broadcast_results.json
 
 # Excel files with personal data
 *.xlsx
@@ -21,6 +22,13 @@ invite_send_results.json
 # Editable phone-number list written by the web UI (personal data).
 # config/settings.json stays tracked: it holds no personal data.
 config/numbers.json
+
+# Broadcast uploads: contacts parsed from Excel and the attached photo.
+config/contacts.json
+config/broadcast-image.*
+# Who each broadcast has reached (names + numbers), used to resume a run.
+config/broadcast-log.json
+config/broadcast-log.json.tmp
 
 # Environment variables
 .env
