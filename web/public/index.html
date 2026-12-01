@@ -76,8 +76,12 @@
                     <input id="set-add-delay" type="number" min="0" step="500" />
                 </div>
                 <div class="field">
-                    <label for="set-msg-delay">Delay between DMs (ms)</label>
+                    <label for="set-msg-delay">Min delay between DMs (ms)</label>
                     <input id="set-msg-delay" type="number" min="0" step="500" />
+                </div>
+                <div class="field">
+                    <label for="set-msg-delay-max">Max delay between DMs (ms)</label>
+                    <input id="set-msg-delay-max" type="number" min="0" step="500" />
                 </div>
             </div>
 
@@ -140,7 +144,7 @@
                     </p>
                     <p class="hint">
                         One message per person: photo + caption. Duplicate numbers across
-                        sheets get one message. Uses “Delay between DMs”.
+                        sheets get one message. Waits a random time within the DM delay range between sends.
                     </p>
                 </div>
             </div>
@@ -151,6 +155,51 @@
                         <thead><tr><th>#</th><th>Sheet</th><th>Name</th><th>{name}</th><th>{plan}</th><th>{amount}</th><th>Number</th><th>Status</th></tr></thead>
                         <tbody id="bc-recipients-body"></tbody>
                     </table>
+                </div>
+            </details>
+            <details id="bc-manual">
+                <summary>Send manually (copy &amp; paste) <span id="mn-meta" class="report-meta"></span></summary>
+                <div class="mn-wrap">
+                    <div class="mn-card">
+                        <p id="mn-empty" class="hint" hidden>Nobody left to send to in the selected sheets.</p>
+                        <div id="mn-current">
+                            <div class="mn-who">
+                                <strong id="mn-name"></strong>
+                                <span id="mn-detail" class="report-meta"></span>
+                            </div>
+                            <p id="mn-warning" class="mn-warning" hidden>
+                                ⚠ The automatic send may have reached this person before it stopped — check their chat first.
+                            </p>
+                            <div class="row mn-number-row">
+                                <code id="mn-number"></code>
+                                <button id="mn-copy-number" class="btn btn-ghost btn-sm">Copy number</button>
+                            </div>
+                            <div id="mn-text" class="bc-bubble mn-text"></div>
+                            <div class="row">
+                                <button id="mn-copy-photo" class="btn btn-ghost">1. Copy photo</button>
+                                <button id="mn-copy-text" class="btn btn-ghost">2. Copy message</button>
+                                <a id="mn-open" class="btn btn-ghost" target="whatsapp" rel="noopener">Open chat</a>
+                            </div>
+                            <div class="row">
+                                <button id="mn-sent" class="btn">✓ Sent — next</button>
+                                <button id="mn-not-wa" class="btn btn-ghost">Not on WhatsApp</button>
+                                <button id="mn-prev" class="btn btn-ghost btn-sm">← Prev</button>
+                                <button id="mn-next" class="btn btn-ghost btn-sm">Skip →</button>
+                            </div>
+                            <div id="mn-feedback" class="feedback" aria-live="polite"></div>
+                        </div>
+                        <p class="hint">
+                            In WhatsApp: paste the photo (Ctrl+V) → paste the message as the caption → send →
+                            press “Sent — next”. “Open chat” opens WhatsApp Web with the message already typed (no photo).
+                            Marks go into the same send log, so the automatic Send skips these people too.
+                        </p>
+                    </div>
+                    <div class="mn-list-wrap">
+                        <label>Remaining — click to jump</label>
+                        <ol id="mn-list" class="mn-list"></ol>
+                        <label>Done <span class="report-meta">(click to undo)</span></label>
+                        <ol id="mn-done" class="mn-list"></ol>
+                    </div>
                 </div>
             </details>
             <details id="bc-skipped" hidden>
@@ -177,6 +226,7 @@
     </main>
 
     <script src="app.js"></script>
+    <script src="manual.js"></script>
 </body>
 </html>
 

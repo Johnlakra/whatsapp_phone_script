@@ -70,6 +70,13 @@ function mark(recipient, status, extra = {}) {
     persist(log);
 }
 
+/** Forget one recipient (undo a manual "sent" / "skip"). */
+function unmark(recipient) {
+    const log = getLog();
+    delete log.entries[keyOf(recipient)];
+    persist(log);
+}
+
 function resetLog() {
     cache = emptyLog();
     fs.rmSync(LOG_FILE, { force: true });
@@ -114,4 +121,4 @@ function summary(recipients, perSheet) {
     return { ...counts, total: recipients.length, startedAt: getLog().startedAt };
 }
 
-module.exports = { STATUS, keyOf, getLog, mark, resetLog, statusOf, isDone, summary };
+module.exports = { STATUS, keyOf, getLog, mark, unmark, resetLog, statusOf, isDone, summary };

@@ -45,6 +45,13 @@ function sleep(ms) {
     return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+/** Random wait (ms) between the configured min and max DM delays. */
+function randomMessageDelay(settings) {
+    const min = Number(settings.delayBetweenMessagesMs) || 0;
+    const max = Math.max(min, Number(settings.delayBetweenMessagesMaxMs) || min);
+    return Math.round(min + Math.random() * (max - min));
+}
+
 function writeReport(fileName, contents) {
     fs.writeFileSync(path.join(ROOT, fileName), contents);
     log(`Saved ${fileName}`, LOG_LEVELS.SUCCESS);
@@ -317,7 +324,7 @@ async function sendInvites(targets) {
             }
 
             if (index < numbers.length - 1) {
-                await sleep(settings.delayBetweenMessagesMs);
+                await sleep(randomMessageDelay(settings));
             }
         }
 
@@ -513,7 +520,7 @@ async function sendBroadcast({ sheets, message, noAmountMessage = '', dryRun = f
             if (attempted % 25 === 0) writeBroadcastReport(recipients, perSheet, { quiet: true });
 
             if (index < todo.length - 1 && !stopRequested) {
-                await stoppableSleep(settings.delayBetweenMessagesMs);
+                await stoppableSleep(randomMessageDelay(settings));
             }
         }
         stopRequested = false;

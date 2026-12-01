@@ -31,6 +31,7 @@ const els = {
     setMessage: $('set-message'),
     setAddDelay: $('set-add-delay'),
     setMsgDelay: $('set-msg-delay'),
+    setMsgDelayMax: $('set-msg-delay-max'),
     settingsFeedback: $('settings-feedback'),
     btnSaveSettings: $('btn-save-settings'),
     log: $('log'),
@@ -350,6 +351,9 @@ function renderBroadcastView() {
     els.bcSkipped.hidden = skipped.length === 0;
     els.bcSkippedMeta.textContent = `— ${skipped.length}`;
     els.bcSkippedBody.textContent = skipped.join('\n');
+
+    // Defined in manual.js (copy-paste helper).
+    window.renderManual?.(recipients, statuses);
 }
 
 function setImagePreview(hasImage) {
@@ -427,6 +431,7 @@ async function loadSettings() {
     els.setMessage.value = settings.inviteMessage;
     els.setAddDelay.value = settings.delayBetweenAddsMs;
     els.setMsgDelay.value = settings.delayBetweenMessagesMs;
+    els.setMsgDelayMax.value = settings.delayBetweenMessagesMaxMs;
     els.bcMessage.value = settings.broadcastMessage ?? '';
     els.bcMessageNoAmount.value = settings.broadcastMessageNoAmount ?? '';
     renderBroadcast();
@@ -600,6 +605,7 @@ onClick(
             inviteMessage: els.setMessage.value,
             delayBetweenAddsMs: Number(els.setAddDelay.value),
             delayBetweenMessagesMs: Number(els.setMsgDelay.value),
+            delayBetweenMessagesMaxMs: Number(els.setMsgDelayMax.value),
         });
         await api('/api/settings', { method: 'POST', body });
         setFeedback(els.settingsFeedback, 'Settings saved.', 'success');

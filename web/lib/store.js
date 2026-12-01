@@ -25,7 +25,10 @@ const DEFAULT_SETTINGS = Object.freeze({
     // Delays between WhatsApp operations. Bulk adds/DMs trip anti-spam
     // enforcement if fired back-to-back.
     delayBetweenAddsMs: 4000,
-    delayBetweenMessagesMs: 6000,
+    // DMs wait a random time between these two values so the gaps don't
+    // look machine-regular.
+    delayBetweenMessagesMs: 20000,
+    delayBetweenMessagesMaxMs: 45000,
     // Personalised broadcast caption. {name} = first name, {fullname} = full
     // name, {plan} = monthly/yearly/one-time, {amount} = pledged amount.
     broadcastMessage: 'Dear {name},\n\nThank you for your support! 🙏',
@@ -97,6 +100,16 @@ function saveSettings(patch) {
         throw new Error(
             'inviteLink must be a https://chat.whatsapp.com/... URL',
         );
+    }
+
+    const minDelay = Number(next.delayBetweenMessagesMs);
+    const maxDelay = Number(next.delayBetweenMessagesMaxMs);
+    if (!Number.isFinite(minDelay) || minDelay < 0
+        || !Number.isFinite(maxDelay) || maxDelay < 0) {
+        throw new Error('DM delays must be non-negative numbers.');
+    }
+    if (maxDelay < minDelay) {
+        throw new Error('Max DM delay must be greater than or equal to the min delay.');
     }
 
     writeJsonFile(SETTINGS_FILE, next);

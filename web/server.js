@@ -286,6 +286,35 @@ app.post(
     }),
 );
 
+/**
+ * Record a message sent by hand (copy-paste from the dashboard) in the same
+ * send log the automatic broadcast uses, so both stay in sync.
+ * status: "sent" | "not_on_whatsapp" | "undo"
+ */
+const MANUAL_STATUSES = new Set(['sent', 'not_on_whatsapp', 'undo']);
+app.post(
+    '/api/broadcast/mark',
+    route(async (req, res) => {
+        if (actions.getRunning() === 'broadcast') {
+            throw new Error('Stop the automatic broadcast before marking by hand.');
+        }
+        const { sheet, number, name, amount, status } = req.body ?? {};
+        if (typeof sheet !== 'string' || !sheet) throw new Error('sheet is required.');
+        if (!/^\d{6,15}$/.test(String(number))) throw new Error('number must be digits only.');
+        if (!MANUAL_STATUSES.has(status)) throw new Error('Unknown status.');
+
+        const recipient = {
+            sheet,
+            number: String(number),
+            name: String(name ?? ''),
+            amount: amount == null ? null : Number(amount),
+        };
+        if (status === 'undo') sendLog.unmark(recipient);
+        else sendLog.mark(recipient, status, { manual: true });
+        res.json({ ok: true });
+    }),
+);
+
 /** Forget who was sent to, so the next Send starts a brand-new broadcast. */
 app.delete(
     '/api/broadcast/log',

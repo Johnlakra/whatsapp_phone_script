@@ -442,3 +442,46 @@ code {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 12.5px;
 }
+
+/* --- Manual copy-paste sending --- */
+.mn-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 16px;
+    margin-top: 12px;
+}
+@media (max-width: 800px) {
+    .mn-wrap { grid-template-columns: 1fr; }
+}
+.mn-who { font-size: 1.1rem; margin-bottom: 6px; }
+.mn-number-row { align-items: center; }
+.mn-number-row code { font-size: 1.05rem; }
+.mn-text { white-space: pre-wrap; margin: 10px 0; }
+.mn-warning {
+    color: var(--warn);
+    border: 1px solid var(--warn);
+    border-radius: var(--radius);
+    padding: 6px 10px;
+}
+a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+.mn-list {
+    max-height: 260px;
+    overflow-y: auto;
+    margin: 4px 0 14px;
+    padding-left: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+.mn-item {
+    background: none;
+    border: 0;
+    color: var(--text);
+    padding: 4px 6px;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 4px;
+    font: inherit;
+}
+.mn-item:hover { background: var(--panel-2); }
+.mn-item.active { background: var(--accent); color: #06210f; font-weight: 600; }
