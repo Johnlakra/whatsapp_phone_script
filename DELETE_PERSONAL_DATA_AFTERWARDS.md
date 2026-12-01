@@ -13,7 +13,7 @@ amounts, and this repository is PUBLIC.
 
     git pull
     npm install
-    npm run web      # or: node web/server.js
+    npm run ui
 
 Open http://127.0.0.1:3000 → Broadcast → tick the sheets → open
 "Send manually (copy & paste)". Only people not reached yet are listed.
