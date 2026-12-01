@@ -1,0 +1,893 @@
+{
+  "startedAt": "2026-12-01T01:50:02.456Z",
+  "entries": {
+    "MONTHLY|917804975670": {
+      "status": "sent",
+      "at": "2026-12-01T01:50:02.830Z",
+      "name": "Deepti Kujur",
+      "sheet": "MONTHLY",
+      "number": "917804975670",
+      "amount": null
+    },
+    "MONTHLY|918468843261": {
+      "status": "sent",
+      "at": "2026-12-01T01:50:09.297Z",
+      "name": "Sujoy Shiva",
+      "sheet": "MONTHLY",
+      "number": "918468843261",
+      "amount": 100
+    },
+    "MONTHLY|918855964799": {
+      "status": "sent",
+      "at": "2026-12-01T01:50:15.814Z",
+      "name": "Chris Burkhao",
+      "sheet": "MONTHLY",
+      "number": "918855964799",
+      "amount": 200
+    },
+    "MONTHLY|918821994871": {
+      "status": "sent",
+      "at": "2026-12-01T01:50:22.264Z",
+      "name": "Anshlim Paul Lakra",
+      "sheet": "MONTHLY",
+      "number": "918821994871",
+      "amount": 40
+    },
+    "MONTHLY|918860145018": {
+      "status": "sent",
+      "at": "2026-12-01T01:50:28.729Z",
+      "name": "Neelam Bara",
+      "sheet": "MONTHLY",
+      "number": "918860145018",
+      "amount": 10
+    },
+    "MONTHLY|917359259213": {
+      "status": "sent",
+      "at": "2026-12-01T01:50:35.277Z",
+      "name": "Gaikwad",
+      "sheet": "MONTHLY",
+      "number": "917359259213",
+      "amount": 500
+    },
+    "MONTHLY|918595881313": {
+      "status": "sent",
+      "at": "2026-12-01T01:50:41.752Z",
+      "name": "Aradhana Charly",
+      "sheet": "MONTHLY",
+      "number": "918595881313",
+      "amount": 100
+    },
+    "MONTHLY|919789986578": {
+      "status": "sent",
+      "at": "2026-12-01T01:50:48.291Z",
+      "name": "Maria Anthonei Sruthi",
+      "sheet": "MONTHLY",
+      "number": "919789986578",
+      "amount": 200
+    },
+    "MONTHLY|918657380395": {
+      "status": "not_on_whatsapp",
+      "at": "2026-12-01T01:50:54.574Z",
+      "name": "Nainesh Arnold D'Monty",
+      "sheet": "MONTHLY",
+      "number": "918657380395",
+      "amount": 221
+    },
+    "MONTHLY|918731029762": {
+      "status": "sent",
+      "at": "2026-12-01T01:51:01.196Z",
+      "name": "Deepali S Manak",
+      "sheet": "MONTHLY",
+      "number": "918731029762",
+      "amount": 100
+    },
+    "MONTHLY|919165132772": {
+      "status": "sent",
+      "at": "2026-12-01T01:51:07.640Z",
+      "name": "Blessy Tirkey",
+      "sheet": "MONTHLY",
+      "number": "919165132772",
+      "amount": 1000
+    },
+    "MONTHLY|919947302796": {
+      "status": "sent",
+      "at": "2026-12-01T01:51:14.093Z",
+      "name": "Emmanuel Andrews",
+      "sheet": "MONTHLY",
+      "number": "919947302796",
+      "amount": 50
+    },
+    "MONTHLY|919207941347": {
+      "status": "sent",
+      "at": "2026-12-01T01:51:20.555Z",
+      "name": "Bakkitha M.T.",
+      "sheet": "MONTHLY",
+      "number": "919207941347",
+      "amount": 50
+    },
+    "MONTHLY|918132800635": {
+      "status": "sent",
+      "at": "2026-12-01T01:51:27.023Z",
+      "name": "Cecillia R. Marak",
+      "sheet": "MONTHLY",
+      "number": "918132800635",
+      "amount": 200
+    },
+    "MONTHLY|918103015088": {
+      "status": "sent",
+      "at": "2026-12-01T01:51:33.522Z",
+      "name": "Aakansha Lakra",
+      "sheet": "MONTHLY",
+      "number": "918103015088",
+      "amount": 100
+    },
+    "MONTHLY|916362449667": {
+      "status": "sent",
+      "at": "2026-12-01T01:51:39.989Z",
+      "name": "Met Macwan",
+      "sheet": "MONTHLY",
+      "number": "916362449667",
+      "amount": 100
+    },
+    "MONTHLY|917987552097": {
+      "status": "sent",
+      "at": "2026-12-01T01:51:46.608Z",
+      "name": "Alok Lakra",
+      "sheet": "MONTHLY",
+      "number": "917987552097",
+      "amount": 100
+    },
+    "MONTHLY|919575429718": {
+      "status": "sent",
+      "at": "2026-12-01T01:51:53.525Z",
+      "name": "Anjli Kujur",
+      "sheet": "MONTHLY",
+      "number": "919575429718",
+      "amount": 100
+    },
+    "MONTHLY|918714633477": {
+      "status": "sent",
+      "at": "2026-12-01T01:52:00.110Z",
+      "name": "Anjli Kujur",
+      "sheet": "MONTHLY",
+      "number": "918714633477",
+      "amount": 100
+    },
+    "MONTHLY|919619494680": {
+      "status": "sent",
+      "at": "2026-12-01T01:52:06.660Z",
+      "name": "Simone Faye Almeida",
+      "sheet": "MONTHLY",
+      "number": "919619494680",
+      "amount": 500
+    },
+    "MONTHLY|919111268832": {
+      "status": "sent",
+      "at": "2026-12-01T01:52:13.215Z",
+      "name": "Neha Rani Tigga",
+      "sheet": "MONTHLY",
+      "number": "919111268832",
+      "amount": 50
+    },
+    "MONTHLY|917046603532": {
+      "status": "sent",
+      "at": "2026-12-01T01:52:19.752Z",
+      "name": "Pruthviraj Parmar",
+      "sheet": "MONTHLY",
+      "number": "917046603532",
+      "amount": 1500
+    },
+    "MONTHLY|919131356660": {
+      "status": "sent",
+      "at": "2026-12-01T01:52:26.202Z",
+      "name": "Anuj Lakra Kunkuri C.G",
+      "sheet": "MONTHLY",
+      "number": "919131356660",
+      "amount": 30
+    },
+    "MONTHLY|918125211799": {
+      "status": "sent",
+      "at": "2026-12-01T01:52:32.683Z",
+      "name": "Bnse Kavya Shi",
+      "sheet": "MONTHLY",
+      "number": "918125211799",
+      "amount": 100
+    },
+    "MONTHLY|918972527091": {
+      "status": "sent",
+      "at": "2026-12-01T01:52:39.141Z",
+      "name": "Alka Supriya Kerketta",
+      "sheet": "MONTHLY",
+      "number": "918972527091",
+      "amount": 500
+    },
+    "MONTHLY|917031821603": {
+      "status": "sent",
+      "at": "2026-12-01T01:52:45.622Z",
+      "name": "Nobina Kujur",
+      "sheet": "MONTHLY",
+      "number": "917031821603",
+      "amount": 100
+    },
+    "MONTHLY|918977415587": {
+      "status": "not_on_whatsapp",
+      "at": "2026-12-01T01:52:51.895Z",
+      "name": "J. Anusha",
+      "sheet": "MONTHLY",
+      "number": "918977415587",
+      "amount": 50
+    },
+    "MONTHLY|916304761473": {
+      "status": "sent",
+      "at": "2026-12-01T01:52:58.361Z",
+      "name": "Chokka Santhosh Kumar",
+      "sheet": "MONTHLY",
+      "number": "916304761473",
+      "amount": 100
+    },
+    "MONTHLY|919790931058": {
+      "status": "sent",
+      "at": "2026-12-01T01:53:04.841Z",
+      "name": "Joseph Pradeep Raj Rozarzo",
+      "sheet": "MONTHLY",
+      "number": "919790931058",
+      "amount": 1000
+    },
+    "MONTHLY|918767479209": {
+      "status": "sent",
+      "at": "2026-12-01T01:53:11.462Z",
+      "name": "Christina Miranda",
+      "sheet": "MONTHLY",
+      "number": "918767479209",
+      "amount": null
+    },
+    "MONTHLY|919967949355": {
+      "status": "sent",
+      "at": "2026-12-01T01:53:17.927Z",
+      "name": "Danica D'Souza",
+      "sheet": "MONTHLY",
+      "number": "919967949355",
+      "amount": 200
+    },
+    "MONTHLY|919741190746": {
+      "status": "sent",
+      "at": "2026-12-01T01:53:24.502Z",
+      "name": "Sangma Mary",
+      "sheet": "MONTHLY",
+      "number": "919741190746",
+      "amount": 100
+    },
+    "MONTHLY|918010339243": {
+      "status": "sent",
+      "at": "2026-12-01T01:53:30.973Z",
+      "name": "Allwyn Agnel Bhayaji",
+      "sheet": "MONTHLY",
+      "number": "918010339243",
+      "amount": 200
+    },
+    "MONTHLY|919500199718": {
+      "status": "sent",
+      "at": "2026-12-01T01:53:38.062Z",
+      "name": "Tabitha Abraham",
+      "sheet": "MONTHLY",
+      "number": "919500199718",
+      "amount": 500
+    },
+    "MONTHLY|919819654546": {
+      "status": "sent",
+      "at": "2026-12-01T01:53:44.549Z",
+      "name": "Cristiana D'Silva",
+      "sheet": "MONTHLY",
+      "number": "919819654546",
+      "amount": 130
+    },
+    "MONTHLY|919004124948": {
+      "status": "sent",
+      "at": "2026-12-01T01:53:51.184Z",
+      "name": "Rohan Savio Lewis",
+      "sheet": "MONTHLY",
+      "number": "919004124948",
+      "amount": 1000
+    },
+    "MONTHLY|918879402327": {
+      "status": "sent",
+      "at": "2026-12-01T01:53:57.690Z",
+      "name": "Rohan Savio Lewis",
+      "sheet": "MONTHLY",
+      "number": "918879402327",
+      "amount": 1000
+    },
+    "MONTHLY|918879231869": {
+      "status": "sent",
+      "at": "2026-12-01T01:54:04.320Z",
+      "name": "Keegan Pais",
+      "sheet": "MONTHLY",
+      "number": "918879231869",
+      "amount": 2000
+    },
+    "MONTHLY|917263870647": {
+      "status": "sent",
+      "at": "2026-12-01T01:54:10.808Z",
+      "name": "Karina Indira Mascarenhas",
+      "sheet": "MONTHLY",
+      "number": "917263870647",
+      "amount": 500
+    },
+    "MONTHLY|919834695734": {
+      "status": "sent",
+      "at": "2026-12-01T01:54:17.479Z",
+      "name": "Hansie S Tapeli",
+      "sheet": "MONTHLY",
+      "number": "919834695734",
+      "amount": 1000
+    },
+    "MONTHLY|917397134136": {
+      "status": "sent",
+      "at": "2026-12-01T01:54:23.966Z",
+      "name": "J Joshva",
+      "sheet": "MONTHLY",
+      "number": "917397134136",
+      "amount": 500
+    },
+    "MONTHLY|919553024084": {
+      "status": "sent",
+      "at": "2026-12-01T01:54:30.547Z",
+      "name": "Mahul",
+      "sheet": "MONTHLY",
+      "number": "919553024084",
+      "amount": 50
+    },
+    "MONTHLY|916302679132": {
+      "status": "sent",
+      "at": "2026-12-01T01:54:37.044Z",
+      "name": "Anand Undrajavrahu",
+      "sheet": "MONTHLY",
+      "number": "916302679132",
+      "amount": 100
+    },
+    "MONTHLY|919701183779": {
+      "status": "sent",
+      "at": "2026-12-01T01:54:43.623Z",
+      "name": "Anil Kumar",
+      "sheet": "MONTHLY",
+      "number": "919701183779",
+      "amount": 100
+    },
+    "MONTHLY|919754524619": {
+      "status": "sent",
+      "at": "2026-12-01T01:54:50.443Z",
+      "name": "Kripa Jiwan Toppo",
+      "sheet": "MONTHLY",
+      "number": "919754524619",
+      "amount": 100
+    },
+    "MONTHLY|919179494743": {
+      "status": "sent",
+      "at": "2026-12-01T01:54:57.068Z",
+      "name": "Arial Lakra",
+      "sheet": "MONTHLY",
+      "number": "919179494743",
+      "amount": 10
+    },
+    "MONTHLY|918778421283": {
+      "status": "sent",
+      "at": "2026-12-01T01:55:03.661Z",
+      "name": "K I Dravid",
+      "sheet": "MONTHLY",
+      "number": "918778421283",
+      "amount": 200
+    },
+    "MONTHLY|919545964837": {
+      "status": "sent",
+      "at": "2026-12-01T01:55:10.280Z",
+      "name": "Aloysia Alban Pereira",
+      "sheet": "MONTHLY",
+      "number": "919545964837",
+      "amount": 500
+    },
+    "MONTHLY|918080548634": {
+      "status": "sent",
+      "at": "2026-12-01T01:55:17.454Z",
+      "name": "Catherine Tony Fernandes",
+      "sheet": "MONTHLY",
+      "number": "918080548634",
+      "amount": 50
+    },
+    "MONTHLY|919890552829": {
+      "status": "sent",
+      "at": "2026-12-01T01:55:24.131Z",
+      "name": "Chiara Mendonca",
+      "sheet": "MONTHLY",
+      "number": "919890552829",
+      "amount": 1500
+    },
+    "MONTHLY|919000460189": {
+      "status": "sent",
+      "at": "2026-12-01T01:55:30.657Z",
+      "name": "S Vijay Kumar",
+      "sheet": "MONTHLY",
+      "number": "919000460189",
+      "amount": 100
+    },
+    "MONTHLY|919640285275": {
+      "status": "sent",
+      "at": "2026-12-01T01:55:37.269Z",
+      "name": "Y Prem Kumar",
+      "sheet": "MONTHLY",
+      "number": "919640285275",
+      "amount": 100
+    },
+    "MONTHLY|917045260445": {
+      "status": "sent",
+      "at": "2026-12-01T01:55:43.878Z",
+      "name": "Valancia C Mendes",
+      "sheet": "MONTHLY",
+      "number": "917045260445",
+      "amount": 100
+    },
+    "MONTHLY|919957160460": {
+      "status": "sent",
+      "at": "2026-12-01T01:55:50.605Z",
+      "name": "Anima Bala Sangma",
+      "sheet": "MONTHLY",
+      "number": "919957160460",
+      "amount": 20
+    },
+    "MONTHLY|917738887970": {
+      "status": "sent",
+      "at": "2026-12-01T01:55:57.244Z",
+      "name": "Brinelle D'Mello",
+      "sheet": "MONTHLY",
+      "number": "917738887970",
+      "amount": 250
+    },
+    "MONTHLY|919319152708": {
+      "status": "sent",
+      "at": "2026-12-01T01:56:03.858Z",
+      "name": "Olibha Kerketta",
+      "sheet": "MONTHLY",
+      "number": "919319152708",
+      "amount": 200
+    },
+    "MONTHLY|918464952273": {
+      "status": "sent",
+      "at": "2026-12-01T02:09:22.756Z",
+      "name": "Ch. Vinod",
+      "sheet": "MONTHLY",
+      "number": "918464952273",
+      "amount": 100
+    },
+    "MONTHLY|919701470527": {
+      "status": "sent",
+      "at": "2026-12-01T02:09:58.528Z",
+      "name": "K Manikrao",
+      "sheet": "MONTHLY",
+      "number": "919701470527",
+      "amount": 50
+    },
+    "MONTHLY|917208187963": {
+      "status": "sent",
+      "at": "2026-12-01T02:10:43.265Z",
+      "name": "Hilary Mascarenhas",
+      "sheet": "MONTHLY",
+      "number": "917208187963",
+      "amount": 50
+    },
+    "MONTHLY|919594857698": {
+      "status": "sent",
+      "at": "2026-12-01T02:11:07.435Z",
+      "name": "Reneal Calton Crasto",
+      "sheet": "MONTHLY",
+      "number": "919594857698",
+      "amount": 300
+    },
+    "MONTHLY|919957432233": {
+      "status": "sent",
+      "at": "2026-12-01T02:11:40.918Z",
+      "name": "Rohit Bara",
+      "sheet": "MONTHLY",
+      "number": "919957432233",
+      "amount": 20
+    },
+    "MONTHLY|918148602382": {
+      "status": "sent",
+      "at": "2026-12-01T02:12:10.605Z",
+      "name": "K Aruniveda",
+      "sheet": "MONTHLY",
+      "number": "918148602382",
+      "amount": 50
+    },
+    "MONTHLY|919884487492": {
+      "status": "sent",
+      "at": "2026-12-01T02:12:34.756Z",
+      "name": "Leonard Abraham",
+      "sheet": "MONTHLY",
+      "number": "919884487492",
+      "amount": 100
+    },
+    "MONTHLY|919884510492": {
+      "status": "sent",
+      "at": "2026-12-01T02:13:11.101Z",
+      "name": "Leo Anthony Abraharam",
+      "sheet": "MONTHLY",
+      "number": "919884510492",
+      "amount": 100
+    },
+    "MONTHLY|917455820899": {
+      "status": "sent",
+      "at": "2026-12-01T02:13:36.716Z",
+      "name": "Gaurav Paul",
+      "sheet": "MONTHLY",
+      "number": "917455820899",
+      "amount": 200
+    },
+    "MONTHLY|918791904308": {
+      "status": "sent",
+      "at": "2026-12-01T02:14:07.979Z",
+      "name": "Rahul Pius Raj",
+      "sheet": "MONTHLY",
+      "number": "918791904308",
+      "amount": 50
+    },
+    "MONTHLY|918670964398": {
+      "status": "sent",
+      "at": "2026-12-01T02:14:50.037Z",
+      "name": "Caein Simick Lepcha",
+      "sheet": "MONTHLY",
+      "number": "918670964398",
+      "amount": 500
+    },
+    "MONTHLY|917478544745": {
+      "status": "sent",
+      "at": "2026-12-01T02:15:14.100Z",
+      "name": "Caein Simick Lepcha",
+      "sheet": "MONTHLY",
+      "number": "917478544745",
+      "amount": 500
+    },
+    "MONTHLY|916297368538": {
+      "status": "sent",
+      "at": "2026-12-01T02:15:37.914Z",
+      "name": "Almina Gurung",
+      "sheet": "MONTHLY",
+      "number": "916297368538",
+      "amount": 200
+    },
+    "MONTHLY|919347168014": {
+      "status": "sent",
+      "at": "2026-12-01T02:16:20.431Z",
+      "name": "N Krisha Vamji",
+      "sheet": "MONTHLY",
+      "number": "919347168014",
+      "amount": 50
+    },
+    "MONTHLY|916305045479": {
+      "status": "sent",
+      "at": "2026-12-01T02:17:01.058Z",
+      "name": "Vanja Rakesh",
+      "sheet": "MONTHLY",
+      "number": "916305045479",
+      "amount": 50
+    },
+    "MONTHLY|918698995974": {
+      "status": "sent",
+      "at": "2026-12-01T02:17:41.799Z",
+      "name": "Akanksha Albert Dabra",
+      "sheet": "MONTHLY",
+      "number": "918698995974",
+      "amount": 2000
+    },
+    "MONTHLY|917908608400": {
+      "status": "sent",
+      "at": "2026-12-01T02:18:04.373Z",
+      "name": "Didicus Chhetri",
+      "sheet": "MONTHLY",
+      "number": "917908608400",
+      "amount": 100
+    },
+    "MONTHLY|916296825939": {
+      "status": "sent",
+      "at": "2026-12-01T02:18:37.115Z",
+      "name": "Shelina",
+      "sheet": "MONTHLY",
+      "number": "916296825939",
+      "amount": 100
+    },
+    "MONTHLY|917866076017": {
+      "status": "not_on_whatsapp",
+      "at": "2026-12-01T02:19:10.650Z",
+      "name": "Sofia Lepcha",
+      "sheet": "MONTHLY",
+      "number": "917866076017",
+      "amount": 110
+    },
+    "MONTHLY|919004567835": {
+      "status": "sent",
+      "at": "2026-12-01T02:19:46.401Z",
+      "name": "Kaitlyn D'Cruz",
+      "sheet": "MONTHLY",
+      "number": "919004567835",
+      "amount": 1000
+    },
+    "MONTHLY|918936924289": {
+      "status": "not_on_whatsapp",
+      "at": "2026-12-01T02:20:29.733Z",
+      "name": "Francis Lakra",
+      "sheet": "MONTHLY",
+      "number": "918936924289",
+      "amount": 300
+    },
+    "MONTHLY|917063870725": {
+      "status": "sent",
+      "at": "2026-12-01T02:21:00.505Z",
+      "name": "Jeason Lepcha",
+      "sheet": "MONTHLY",
+      "number": "917063870725",
+      "amount": 500
+    },
+    "MONTHLY|918927213045": {
+      "status": "sent",
+      "at": "2026-12-01T02:21:28.734Z",
+      "name": "Alieen Tamang",
+      "sheet": "MONTHLY",
+      "number": "918927213045",
+      "amount": 100
+    },
+    "MONTHLY|918899909773": {
+      "status": "sent",
+      "at": "2026-12-01T02:22:02.141Z",
+      "name": "Abhishek Masih",
+      "sheet": "MONTHLY",
+      "number": "918899909773",
+      "amount": 100
+    },
+    "MONTHLY|917875742831": {
+      "status": "sent",
+      "at": "2026-12-01T02:22:25.029Z",
+      "name": "Yarman William Manya",
+      "sheet": "MONTHLY",
+      "number": "917875742831",
+      "amount": 250
+    },
+    "MONTHLY|918551097571": {
+      "status": "sent",
+      "at": "2026-12-01T02:22:52.096Z",
+      "name": "Samson Stanny Itur",
+      "sheet": "MONTHLY",
+      "number": "918551097571",
+      "amount": 60
+    },
+    "MONTHLY|918850454759": {
+      "status": "sent",
+      "at": "2026-12-01T02:23:37.379Z",
+      "name": "Aston D'Sa",
+      "sheet": "MONTHLY",
+      "number": "918850454759",
+      "amount": 500
+    },
+    "MONTHLY|917507442565": {
+      "status": "sent",
+      "at": "2026-12-01T02:24:22.762Z",
+      "name": "Alexio A Fernandes",
+      "sheet": "MONTHLY",
+      "number": "917507442565",
+      "amount": 300
+    },
+    "MONTHLY|919920531436": {
+      "status": "sent",
+      "at": "2026-12-01T02:24:45.655Z",
+      "name": "Mishal Xavier",
+      "sheet": "MONTHLY",
+      "number": "919920531436",
+      "amount": 200
+    },
+    "MONTHLY|919108709107": {
+      "status": "sent",
+      "at": "2026-12-01T02:25:24.526Z",
+      "name": "Gloria Souz",
+      "sheet": "MONTHLY",
+      "number": "919108709107",
+      "amount": 100
+    },
+    "MONTHLY|919607052484": {
+      "status": "sent",
+      "at": "2026-12-01T02:25:56.633Z",
+      "name": "Ashwini Salni",
+      "sheet": "MONTHLY",
+      "number": "919607052484",
+      "amount": 100
+    },
+    "MONTHLY|917569102509": {
+      "status": "not_on_whatsapp",
+      "at": "2026-12-01T02:26:28.643Z",
+      "name": "M Pvasanth",
+      "sheet": "MONTHLY",
+      "number": "917569102509",
+      "amount": 100
+    },
+    "MONTHLY|918767962545": {
+      "status": "sent",
+      "at": "2026-12-01T02:27:06.052Z",
+      "name": "Sylvester",
+      "sheet": "MONTHLY",
+      "number": "918767962545",
+      "amount": 100
+    },
+    "MONTHLY|917378755918": {
+      "status": "sent",
+      "at": "2026-12-01T02:27:28.440Z",
+      "name": "Ashtin Agnelo Rodrigues",
+      "sheet": "MONTHLY",
+      "number": "917378755918",
+      "amount": 100
+    },
+    "MONTHLY|919654455956": {
+      "status": "sent",
+      "at": "2026-12-01T02:28:04.634Z",
+      "name": "Archana",
+      "sheet": "MONTHLY",
+      "number": "919654455956",
+      "amount": 100
+    },
+    "MONTHLY|917428907335": {
+      "status": "sent",
+      "at": "2026-12-01T02:28:25.583Z",
+      "name": "Annie Kullu Minj",
+      "sheet": "MONTHLY",
+      "number": "917428907335",
+      "amount": 200
+    },
+    "MONTHLY|919599777291": {
+      "status": "sent",
+      "at": "2026-12-01T02:28:46.391Z",
+      "name": "Sushma Lakra",
+      "sheet": "MONTHLY",
+      "number": "919599777291",
+      "amount": 100
+    },
+    "MONTHLY|919205410149": {
+      "status": "sent",
+      "at": "2026-12-01T02:29:09.000Z",
+      "name": "Deepak Minj",
+      "sheet": "MONTHLY",
+      "number": "919205410149",
+      "amount": 100
+    },
+    "MONTHLY|917042910667": {
+      "status": "sent",
+      "at": "2026-12-01T02:29:34.515Z",
+      "name": "Lakshya Luke",
+      "sheet": "MONTHLY",
+      "number": "917042910667",
+      "amount": 200
+    },
+    "MONTHLY|919321784983": {
+      "status": "sent",
+      "at": "2026-12-01T02:30:18.623Z",
+      "name": "Benita Lydia Mendonsa",
+      "sheet": "MONTHLY",
+      "number": "919321784983",
+      "amount": 100
+    },
+    "MONTHLY|917417432739": {
+      "status": "sent",
+      "at": "2026-12-01T02:30:42.488Z",
+      "name": "Susanna Robert",
+      "sheet": "MONTHLY",
+      "number": "917417432739",
+      "amount": 200
+    },
+    "MONTHLY|919316323804": {
+      "status": "sent",
+      "at": "2026-12-01T02:31:08.255Z",
+      "name": "Selina M Macwan",
+      "sheet": "MONTHLY",
+      "number": "919316323804",
+      "amount": 100
+    },
+    "MONTHLY|917388313169": {
+      "status": "sent",
+      "at": "2026-12-01T02:31:51.230Z",
+      "name": "Manish Tirkey",
+      "sheet": "MONTHLY",
+      "number": "917388313169",
+      "amount": 150
+    },
+    "MONTHLY|919619001221": {
+      "status": "sent",
+      "at": "2026-12-01T02:32:21.419Z",
+      "name": "Danielle D'Silva",
+      "sheet": "MONTHLY",
+      "number": "919619001221",
+      "amount": 2500
+    },
+    "MONTHLY|919372721821": {
+      "status": "not_on_whatsapp",
+      "at": "2026-12-01T02:32:44.116Z",
+      "name": "Danielle Gois",
+      "sheet": "MONTHLY",
+      "number": "919372721821",
+      "amount": 250
+    },
+    "MONTHLY|919498896090": {
+      "status": "sent",
+      "at": "2026-12-01T02:33:28.297Z",
+      "name": "Roger",
+      "sheet": "MONTHLY",
+      "number": "919498896090",
+      "amount": 500
+    },
+    "MONTHLY|919665215837": {
+      "status": "sent",
+      "at": "2026-12-01T02:33:56.687Z",
+      "name": "Susana Abreer",
+      "sheet": "MONTHLY",
+      "number": "919665215837",
+      "amount": 1000
+    },
+    "MONTHLY|916369913955": {
+      "status": "sent",
+      "at": "2026-12-01T02:34:20.497Z",
+      "name": "J John Dharshan",
+      "sheet": "MONTHLY",
+      "number": "916369913955",
+      "amount": 100
+    },
+    "MONTHLY|919870655476": {
+      "status": "sent",
+      "at": "2026-12-01T02:34:48.379Z",
+      "name": "Neslin Pinto",
+      "sheet": "MONTHLY",
+      "number": "919870655476",
+      "amount": 100
+    },
+    "MONTHLY|918500596603": {
+      "status": "sent",
+      "at": "2026-12-01T02:35:19.055Z",
+      "name": "B Krishna Kanti",
+      "sheet": "MONTHLY",
+      "number": "918500596603",
+      "amount": null
+    },
+    "MONTHLY|918820908196": {
+      "status": "sent",
+      "at": "2026-12-01T02:35:58.808Z",
+      "name": "Stella Ekka",
+      "sheet": "MONTHLY",
+      "number": "918820908196",
+      "amount": 100
+    },
+    "MONTHLY|919919911139": {
+      "status": "sent",
+      "at": "2026-12-01T02:36:24.547Z",
+      "name": "Neha Mcaurtis",
+      "sheet": "MONTHLY",
+      "number": "919919911139",
+      "amount": 200
+    },
+    "MONTHLY|918522833075": {
+      "status": "sent",
+      "at": "2026-12-01T02:37:00.431Z",
+      "name": "P Paul",
+      "sheet": "MONTHLY",
+      "number": "918522833075",
+      "amount": 50
+    },
+    "MONTHLY|918889714881": {
+      "status": "sent",
+      "at": "2026-12-01T02:37:40.973Z",
+      "name": "Amol Toppo",
+      "sheet": "MONTHLY",
+      "number": "918889714881",
+      "amount": 10
+    },
+    "MONTHLY|916305315707": {
+      "status": "sent",
+      "at": "2026-12-01T02:38:20.853Z",
+      "name": "Pulla Anand Baby",
+      "sheet": "MONTHLY",
+      "number": "916305315707",
+      "amount": 100
+    }
+  }
+}
