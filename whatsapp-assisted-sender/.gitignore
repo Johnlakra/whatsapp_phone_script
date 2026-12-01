@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Personal data: supporters' names, numbers, pledge amounts, send log, photo
+data/
+
+# Browser profile = your logged-in WhatsApp session. Never commit.
+browser-profile/
+
+# OS / temp
+.DS_Store
+*.tmp
+*.log

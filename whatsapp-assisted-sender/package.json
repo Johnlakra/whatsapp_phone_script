@@ -1,0 +1,20 @@
+{
+  "name": "whatsapp-assisted-sender",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Human-in-the-loop WhatsApp Web sender built on Playwright: it opens each chat and prepares the personalised photo + caption, and you press Send yourself.",
+  "scripts": {
+    "setup": "playwright install chromium",
+    "import": "node src/index.js import",
+    "status": "node src/index.js status",
+    "preview": "node src/index.js preview",
+    "start": "node src/index.js run",
+    "report": "node src/index.js report"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

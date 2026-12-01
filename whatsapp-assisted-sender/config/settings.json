@@ -1,0 +1,27 @@
+{
+  "sourceRepo": "..",
+  "sheets": null,
+  "browser": {
+    "channel": "chrome",
+    "loginTimeoutMinutes": 5
+  },
+  "pacing": {
+    "minGapSeconds": 45,
+    "maxGapSeconds": 90,
+    "breakEvery": [
+      6,
+      10
+    ],
+    "breakMinutes": [
+      15,
+      30
+    ],
+    "maxPerHour": 25,
+    "maxPerDay": 40,
+    "activeHours": {
+      "start": "09:30",
+      "end": "20:30"
+    },
+    "stopAfterConsecutiveProblems": 3
+  }
+}
